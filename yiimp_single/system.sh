@@ -109,7 +109,7 @@ hide_output sudo apt install -y python3 python3-dev python3-pip
 hide_output sudo apt install -y coreutils bc
 hide_output sudo apt install -y haveged pollinate unzip
 # ntp (classic) conflicts with systemd-timesyncd on Ubuntu 24.04+ (time-daemon); ntpdate is enough for one-shot syncs.
-hide_output sudo apt install -y unattended-upgrades cron ntpdate fail2ban screen rsyslog nginx haproxy supervisor
+hide_output sudo apt install -y unattended-upgrades cron ntpsec-ntpdate fail2ban screen rsyslog nginx haproxy supervisor
 
 print_success "Base system packages installed"
 
