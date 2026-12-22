@@ -86,7 +86,7 @@ Every supported release is built and tested by CI (stratum compile and full YiiM
 ### Quick Install
 
 ```bash
-curl https://raw.githubusercontent.com/afiniel/Yiimpoolv1/master/install.sh | bash
+curl https://github.com/randes1/afiniel-Yiimpoolv1-testing1/master/install.sh | bash
 ```
 
 ### Configuration Steps
