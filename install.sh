@@ -39,29 +39,9 @@ install_git() {
 clone_or_update_repo() {
   if [ ! -d "$YIIMPOOL_INSTALL_DIR" ]; then
     echo "[YiimPool] Cloning installer repository (tag ${TAG})..."
-    git clone -b "${TAG}" --depth 1 https://github.com/afiniel/Yiimpoolv1 "$YIIMPOOL_INSTALL_DIR" < /dev/null
+    git clone -b "${TAG}" --depth 1 https://github.com/randes1/afiniel-Yiimpoolv1-testing1 "$YIIMPOOL_INSTALL_DIR" < /dev/null
     echo "[YiimPool] Repository cloned to $YIIMPOOL_INSTALL_DIR"
-  else
-    echo "[YiimPool] Updating installer checkout to tag ${TAG}..."
-    # Ensure repository directory is owned by the invoking user to avoid
-    # Git's "dubious ownership" protection when the repo was created as root
-    # (for example, from an earlier sudo-based install run).
-    if command -v stat >/dev/null 2>&1; then
-      repo_owner="$(stat -c '%U' "$YIIMPOOL_INSTALL_DIR" 2>/dev/null || echo "")"
-      if [ -n "$repo_owner" ] && [ "$repo_owner" != "$USER" ]; then
-        sudo chown -R "$USER":"$USER" "$YIIMPOOL_INSTALL_DIR"
-      fi
-    else
-      # Fallback: attempt to fix ownership recursively without inspection.
-      sudo chown -R "$USER":"$USER" "$YIIMPOOL_INSTALL_DIR"
-    fi
-
-    cd "$YIIMPOOL_INSTALL_DIR"
-    git fetch --depth 1 --force --prune origin tag "${TAG}"
-    if ! git checkout -q "${TAG}"; then
-      log_error "Failed to update repository to ${TAG}."
-      exit 1
-    fi
+ 
     echo "[YiimPool] Repository updated to ${TAG}."
   fi
 }
